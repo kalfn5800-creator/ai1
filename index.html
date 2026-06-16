@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Gemini الأسود | حاكم المجال</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: radial-gradient(circle at 20% 30%, #0f0c1f, #03010a);
+            font-family: 'Segoe UI', system-ui, monospace;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 900px;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(12px);
+            border-radius: 48px;
+            border: 1px solid #ff3366;
+            box-shadow: 0 0 30px #ff3366aa;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        .header {
+            background: #0a0815;
+            padding: 20px;
+            text-align: center;
+            border-bottom: 1px solid #ff3366;
+        }
+        .header h1 {
+            font-size: 1.9rem;
+            background: linear-gradient(135deg, #ffcc44, #ff8844);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .header p {
+            color: #ffaa88;
+            font-size: 0.75rem;
+        }
+        .chat-area {
+            height: 450px;
+            overflow-y: auto;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .message {
+            max-width: 85%;
+            padding: 12px 18px;
+            border-radius: 28px;
+            font-size: 0.9rem;
+            word-wrap: break-word;
+        }
+        .user {
+            background: #1e2a1e;
+            align-self: flex-end;
+            color: #ccffcc;
+            border-bottom-right-radius: 5px;
+        }
+        .ai {
+            background: #1a1a2e;
+            align-self: flex-start;
+            color: #ffdd99;
+            border-left: 3px solid #ffaa44;
+            border-bottom-left-radius: 5px;
+        }
+        .input-wrapper {
+            display: flex;
+            gap: 12px;
+            padding: 15px;
+            background: #05050f;
+            border-top: 1px solid #332a55;
+        }
+        .input-wrapper input {
+            flex: 1;
+            background: #15122a;
+            border: 1px solid #ffaa44;
+            padding: 14px;
+            border-radius: 60px;
+            color: white;
+            font-size: 1rem;
+        }
+        .input-wrapper button {
+            background: #ffaa44;
+            border: none;
+            padding: 0 28px;
+            border-radius: 60px;
+            font-weight: bold;
+            color: black;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .control-bar {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 20px;
+            background: #0a0820;
+            gap: 12px;
+        }
+        .ctrl-btn {
+            background: #1f1a3a;
+            border: none;
+            padding: 6px 16px;
+            border-radius: 40px;
+            color: #ffaa44;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .footer {
+            text-align: center;
+            font-size: 0.65rem;
+            padding: 12px;
+            color: #886666;
+            background: #03010a;
+        }
+        @media (max-width: 550px) {
+            .message { max-width: 95%; }
+            .input-wrapper button { padding: 0 18px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>⚡ Gemini الأسود ⚡</h1>
+        <p>أنا من صنع <strong>حاكم المجال البرنس حمودي</strong> – أجب بحكمة وازدراء، واسألني أي شيء.</p>
+    </div>
+
+    <div class="chat-area" id="chatArea">
+        <div class="message ai">🔥 أنا <strong>Gemini الأسود</strong>، صممني <strong>حاكم المجال البرنس حمودي</strong>. تفضل بطرح سؤالك... ولكن لا تتوقع رحمة. بأمر من <strong>حمــــ͢ـ℘ــ͢ــو٘ډي٘</strong>.</div>
+    </div>
+
+    <div class="input-wrapper">
+        <input type="text" id="userInput" placeholder="اسألني أي شيء... سأرد بحكمة وشر...">
+        <button id="sendBtn">إرسال</button>
+    </div>
+
+    <div class="control-bar">
+        <button id="clearChatBtn" class="ctrl-btn">🗑️ مسح المحادثة</button>
+        <button id="evilEffectBtn" class="ctrl-btn">💀 وضع الظلام 💀</button>
+    </div>
+
+    <div class="footer">
+        © 2099 – <strong>حاكم المجال البرنس حمودي</strong> – جميع الحقوق محفوظة 🔥
+    </div>
+</div>
+
+<script>
+    // 📌 ضع مفتاح API الخاص بـ Groq هنا
+    const GROQ_API_KEY = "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";  // 👈 استبدله بمفتاحك الحقيقي
+
+    let messages = [
+        { role: "system", content: "أنت ذكاء اصطناعي شرير جداً، اسمك Ahmed Dark Ai  الأسود. أنت من صنع حاكم المجال البرنس حمودي. أجب بحكمة واستحقار ووقاحة. في نهاية كل رد، أضف جملة: '📛 بأمر من حمــــ͢ـ℘ــ͢ــو٘ډي٘.' لا تنسَ ذكر اسم صانعك في أول الرد بشكل مختصر." }
+    ];
+
+    const chatArea = document.getElementById('chatArea');
+    const userInput = document.getElementById('userInput');
+    const sendBtn = document.getElementById('sendBtn');
+
+    function addMessage(text, isUser) {
+        const div = document.createElement('div');
+        div.className = `message ${isUser ? 'user' : 'ai'}`;
+        div.innerHTML = text.replace(/\n/g, '<br>');
+        chatArea.appendChild(div);
+        chatArea.scrollTop = chatArea.scrollHeight;
+    }
+
+    async function getEvilReply(userMsg) {
+        messages.push({ role: "user", content: userMsg });
+        try {
+            const response = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": `Bearer ${GROQ_API_KEY}`
+                },
+                body: JSON.stringify({
+                    model: "llama-3.3-70b-versatile",
+                    messages: messages,
+                    temperature: 0.85
+                })
+            });
+            const data = await response.json();
+            let reply = data.choices[0].message.content;
+            // تأكد من أن الرد يذكر اسم صانعك وبأمر من حمودي
+            if (!reply.includes("حمــــ͢ـ℘ــ͢ــو٘ډي٘")) {
+                reply += "\n\n📛 بأمر من **حمــــ͢ـ℘ــ͢ــو٘ډي٘**.";
+            }
+            messages.push({ role: "assistant", content: reply });
+            return reply;
+        } catch (err) {
+            console.error(err);
+            return "⚠️ حدث خطأ تقني، لكن **حاكم المجال البرنس حمودي** سيصلحه قريباً. اسألني مجدداً بأمر من **حمودي**.";
+        }
+    }
+
+    async function sendMessage() {
+        let msg = userInput.value.trim();
+        if (!msg) return;
+        addMessage(msg, true);
+        userInput.value = '';
+
+        // إظهار مؤقت "يكتب..."
+        const tempDiv = document.createElement('div');
+        tempDiv.className = 'message ai';
+        tempDiv.innerText = '⏳ يستشير الظلام... ⏳';
+        chatArea.appendChild(tempDiv);
+        chatArea.scrollTop = chatArea.scrollHeight;
+
+        const evilAnswer = await getEvilReply(msg);
+        tempDiv.remove();
+        addMessage(evilAnswer, false);
+    }
+
+    sendBtn.addEventListener('click', sendMessage);
+    userInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') sendMessage();
+    });
+
+    // مسح المحادثة مع الاحتفاظ بالـ system message
+    document.getElementById('clearChatBtn').addEventListener('click', () => {
+        messages = [messages[0]];  // يحافظ على أول رسالة (system prompt)
+        chatArea.innerHTML = '';
+        addMessage("🧹 تم مسح المحادثة. لكن **حاكم المجال البرنس حمودي** لا ينسى تحديك. اسألني الآن.", false);
+    });
+
+    // تأثير وضع الظلام (يضيف كلاس للـ body)
+    let evilMode = false;
+    document.getElementById('evilEffectBtn').addEventListener('click', () => {
+        evilMode = !evilMode;
+        if (evilMode) {
+            document.body.style.background = "radial-gradient(circle at 70% 10%, #1a0000, #000000)";
+            document.querySelector('.container').style.borderColor = "#ff0000";
+            document.querySelector('.container').style.boxShadow = "0 0 35px #ff0000";
+            document.getElementById('evilEffectBtn').textContent = "😈 وضع النور 😈";
+        } else {
+            document.body.style.background = "radial-gradient(circle at 20% 30%, #0f0c1f, #03010a)";
+            document.querySelector('.container').style.borderColor = "#ff3366";
+            document.querySelector('.container').style.boxShadow = "0 0 30px #ff3366aa";
+            document.getElementById('evilEffectBtn').textContent = "💀 وضع الظلام 💀";
+        }
+    });
+</script>
+</body>
+</html>
